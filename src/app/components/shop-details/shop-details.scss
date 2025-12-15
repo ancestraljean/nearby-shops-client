@@ -1,0 +1,179 @@
+.shop-details-container {
+  min-height: 100vh;
+  padding: 2rem 0;
+}
+
+.back-button {
+  margin-bottom: 2rem;
+}
+
+.shop-details-card {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.shop-header {
+  text-align: center;
+  padding-bottom: 2rem;
+  border-bottom: 2px solid var(--border);
+  margin-bottom: 2rem;
+  position: relative;
+
+  .category-badge {
+    display: inline-block;
+    padding: 0.5rem 1.5rem;
+    border-radius: 25px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: white;
+    margin-bottom: 1rem;
+
+    &.category-shopping {
+      background: linear-gradient(135deg, var(--repsol-red), var(--repsol-orange));
+    }
+
+    &.category-cafe {
+      background: linear-gradient(135deg, #6f4e37, #8b4513);
+    }
+
+    &.category-pub {
+      background: linear-gradient(135deg, #1976d2, #0d47a1);
+    }
+  }
+
+  h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: var(--repsol-red);
+  }
+
+  .description {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.detail-section {
+  h3 {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    color: var(--repsol-orange);
+  }
+
+  p {
+    margin-bottom: 0.75rem;
+    line-height: 1.6;
+
+    strong {
+      color: var(--text-primary);
+    }
+  }
+
+  .coordinates-type,
+  small {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+  }
+}
+
+.location-info {
+  background-color: var(--background);
+  padding: 1rem;
+  border-radius: 8px;
+  border-left: 4px solid var(--repsol-orange);
+}
+
+.rating-info {
+  .rating-display {
+    text-align: center;
+
+    .stars {
+      font-size: 2.5rem;
+      color: var(--repsol-orange);
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.25rem;
+
+      .star {
+        display: inline-block;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+    }
+
+    .rating-number {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--repsol-red);
+      margin-top: 0.5rem;
+    }
+  }
+
+  .no-rating {
+    text-align: center;
+    padding: 1.5rem;
+    background-color: var(--background);
+    border-radius: 8px;
+
+    p {
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    small {
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+    }
+  }
+}
+
+.info {
+  background-color: var(--background);
+  padding: 1rem;
+  border-radius: 8px;
+}
+
+.map-placeholder {
+  background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+  border: 2px dashed var(--repsol-orange);
+  border-radius: 8px;
+  padding: 3rem;
+  text-align: center;
+  margin-top: 2rem;
+
+  p {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+}
+
+@media (max-width: 768px) {
+  .shop-header {
+    h1 {
+      font-size: 2rem;
+    }
+
+    .description {
+      font-size: 1rem;
+    }
+  }
+
+  .details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rating-info .rating-display .stars {
+    font-size: 2rem;
+  }
+}

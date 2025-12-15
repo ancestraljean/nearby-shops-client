@@ -1,0 +1,63 @@
+<div class="shop-details-container">
+  <div class="container">
+    <button class="back-button btn-secondary" (click)="goBack()">
+      ← Volver a la búsqueda
+    </button>
+
+    <div *ngIf="loading" class="loading"></div>
+
+    <div *ngIf="error" class="error">
+      {{ error }}
+    </div>
+
+    <div *ngIf="!loading && shop" class="shop-details-card card">
+      <div class="shop-header">
+        <div class="category-badge" [class]="'category-' + shop.categoria.toLowerCase()">
+          {{ shop.categoria }}
+        </div>
+        <h1>{{ shop.nombre }}</h1>
+        <p class="description">{{ shop.descripcion }}</p>
+      </div>
+
+      <div class="details-grid">
+        <div class="detail-section">
+          <h3>📍 Ubicación</h3>
+          <div class="location-info">
+            <p><strong>Latitud:</strong> {{ shop.ubicacion.coordinates[1] | number:'1.6-6' }}</p>
+            <p><strong>Longitud:</strong> {{ shop.ubicacion.coordinates[0] | number:'1.6-6' }}</p>
+            <p class="coordinates-type">Tipo: {{ shop.ubicacion.type }}</p>
+          </div>
+        </div>
+
+        <div class="detail-section">
+          <h3>⭐ Valoración</h3>
+          <div class="rating-info">
+            <div *ngIf="shop.rating !== null" class="rating-display">
+              <div class="stars">
+                <span *ngFor="let star of getRatingStars()" class="star">{{ star }}</span>
+              </div>
+              <p class="rating-number">{{ shop.rating | number:'1.1-1' }} / 5.0</p>
+            </div>
+            <div *ngIf="shop.rating === null" class="no-rating">
+              <p>Rating no disponible</p>
+              <small>El servicio externo no pudo proporcionar una valoración</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-section">
+          <h3>ℹ️ Información</h3>
+          <div class="info">
+            <p><strong>Categoría:</strong> {{ shop.categoria }}</p>
+            <p><strong>Creado:</strong> {{ shop.createdAt | date:'medium' }}</p>
+            <p><strong>Actualizado:</strong> {{ shop.updatedAt | date:'medium' }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="map-placeholder">
+        <p>🗺️ Mapa (Ubicación: {{ shop.ubicacion.coordinates[1] }}, {{ shop.ubicacion.coordinates[0] }})</p>
+      </div>
+    </div>
+  </div>
+</div>

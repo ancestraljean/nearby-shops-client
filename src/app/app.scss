@@ -1,0 +1,39 @@
+.app-header {
+  background: linear-gradient(135deg, var(--repsol-red) 0%, var(--repsol-orange) 100%);
+  color: var(--white);
+  padding: 2rem 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  margin-bottom: 2rem;
+
+  .header-content {
+    text-align: center;
+
+    .logo {
+      font-size: 2.5rem;
+      margin: 0;
+      font-weight: 700;
+      color: var(--white);
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .tagline {
+      font-size: 1.1rem;
+      margin: 0.5rem 0 0;
+      opacity: 0.95;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .app-header {
+    .header-content {
+      .logo {
+        font-size: 2rem;
+      }
+
+      .tagline {
+        font-size: 1rem;
+      }
+    }
+  }
+}
